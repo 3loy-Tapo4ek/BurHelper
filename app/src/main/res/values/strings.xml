@@ -1,3 +1,38 @@
 <resources>
     <string name="app_name">BurHelper</string>
+    <string name="back">Назад</string>
+    <string name="toggle_theme">Переключить тему</string>
+    <string name="template_selection">Выбор шаблона</string>
+    <string name="emblem_placeholder">ГЕРБ</string>
+
+    <!--HomeScreen-->
+    <string name="home_search_placeholder">Поиск документа</string>
+    <string name="home_documents_title">Список документов</string>
+    <string name="document_date_placeholder">DD.MM.YYYY</string>
+
+    <string name="cd_filters">Фильтры</string>
+    <string name="cd_search">Поиск</string>
+
+    <!-- TemplateScreen-->
+    <string name="create_document">Создать документ</string>
+    <string name="standard_templates">Стандартные шаблоны</string>
+    <string name="waybill">Путевой лист</string>
+
+    <!--DocumentCard-->
+    <string name="share_document">Поделиться документом</string>
+    <string name="delete_document">Удалить документ</string>
+    <string name="document_created_date">Дата создания: %1$s</string>
+    <string name="action_share">Поделиться</string>
+    <string name="action_delete">Удалить</string>
+
+    <!--FAB-->
+    <string name="fab_create_document">Создать документ</string>
+    <string name="fab_import_template">Импортировать шаблон</string>
+    <string name="fab_add_description">Добавить</string>
+
+    <!-- UiState stuff -->
+    <string name="home_empty_title">Документов пока нет</string>
+    <string name="home_empty_subtitle">Нажмите +, чтобы создать или импортировать документ</string>
+    <string name="home_error_title">Что-то пошло не так</string>
+    <string name="action_retry">Повторить</string>
 </resources>

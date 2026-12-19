@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -19,7 +20,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import com.mephi.burhelper.R
+import com.mephi.burhelper.ui.theme.AppTheme
 
 @Composable
 fun TemplateSelectionScreen(
@@ -29,17 +34,18 @@ fun TemplateSelectionScreen(
     onTemplateSelected: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val waybillTitle = stringResource(R.string.waybill)
+
     Scaffold(
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxSize()
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = dimensionResource(R.dimen.padding_medium)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large))
         ) {
-            //Верхняя управляющая плашка
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -47,7 +53,7 @@ fun TemplateSelectionScreen(
                 IconButton(onClick = onBack) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Назад"
+                        contentDescription = stringResource(R.string.back)
                     )
                 }
 
@@ -55,40 +61,54 @@ fun TemplateSelectionScreen(
                     modifier = Modifier.weight(1f),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(text = "ГЕРБ")
+                    Text(text = stringResource(R.string.emblem_placeholder))
                 }
 
                 IconButton(onClick = onToggleTheme) {
                     Icon(
                         imageVector = if (isDarkTheme) {
-                            Icons.Outlined.DarkMode
+                            Icons.Outlined.LightMode
                         } else {
                             Icons.Outlined.DarkMode
                         },
-                        contentDescription = "Переключить тему"
+                        contentDescription = stringResource(R.string.toggle_theme)
                     )
                 }
             }
+
             Text(
-                text = "Создать документ",
+                text = stringResource(R.string.create_document),
                 style = MaterialTheme.typography.headlineMedium
             )
 
             Text(
-                text = "Стандартные шаблоны",
+                text = stringResource(R.string.standard_templates),
                 style = MaterialTheme.typography.titleMedium
             )
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                onClick = { onTemplateSelected("Путевой лист") }
+                onClick = { onTemplateSelected(waybillTitle) }
             ) {
                 Text(
-                    text = "Путевой лист",
-                    modifier = Modifier.padding(16.dp),
+                    text = waybillTitle,
+                    modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium)),
                     style = MaterialTheme.typography.titleMedium
                 )
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun TemplateSelectionScreenPreview() {
+    AppTheme(darkTheme = true) {
+        TemplateSelectionScreen(
+            isDarkTheme = true,
+            onToggleTheme = {},
+            onBack = {},
+            onTemplateSelected = {}
+        )
     }
 }
