@@ -10,25 +10,33 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mephi.burhelper.navigation.AppNavigation
 import com.mephi.burhelper.ui.screens.HomeViewModel
+import com.mephi.burhelper.ui.screens.ThemeViewModel
+import com.mephi.burhelper.ui.screens.WizardViewModel
 import com.mephi.burhelper.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {
-    private val viewModel: HomeViewModel by viewModels()
+    private val themeViewModel: ThemeViewModel by viewModels()
+    private val homeViewModel: HomeViewModel by viewModels()
+    private val wizardViewModel: WizardViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         //Deeplink on start
-        handleLink(intent)?.let(viewModel::onDocumentLinkReceived)
+        handleLink(intent)?.let(homeViewModel::onDocumentLinkReceived)
 
         setContent {
-            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
+            val isDarkTheme by themeViewModel.isDarkTheme.collectAsStateWithLifecycle()
 
-            AppTheme(darkTheme = uiState.isDarkTheme) {
+            AppTheme(darkTheme = isDarkTheme) {
                 //Starting navigation
                 AppNavigation(
-                    viewModel = viewModel,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = themeViewModel::toggleTheme,
+                    homeViewModel = homeViewModel,
+                    wizardViewModel = wizardViewModel,
                     onShareDocument = ::shareText
                 )
             }
@@ -38,7 +46,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent) // Обновляем Intent в Activity
-        handleLink(intent)?.let(viewModel::onDocumentLinkReceived)
+        handleLink(intent)?.let(homeViewModel::onDocumentLinkReceived)
     }
 
     //Логика платформы (диплинки)

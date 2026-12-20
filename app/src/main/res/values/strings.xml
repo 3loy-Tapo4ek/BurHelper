@@ -18,6 +18,17 @@
     <string name="standard_templates">Стандартные шаблоны</string>
     <string name="waybill">Путевой лист</string>
 
+    <!-- TravelSheetScreens -->
+    <string name="next_step">Продолжить</string>
+    <string name="pick_driver">Укажите водителей</string>
+    <string name="driver">Водитель</string>
+    <string name="senior">Старший машины</string>
+    <string name="employee_placeholder">Выберите сотрудника</string>
+    <string name="enter_employee">Введите имя сотрудника</string>
+    <string name="cancel">Закрыть</string>
+    <string name="dropdown_empty">Список пока пуст</string>
+    <string name="add">Добавить</string>
+
     <!--DocumentCard-->
     <string name="share_document">Поделиться документом</string>
     <string name="delete_document">Удалить документ</string>

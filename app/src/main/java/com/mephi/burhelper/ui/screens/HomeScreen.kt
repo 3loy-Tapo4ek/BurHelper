@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -44,6 +45,7 @@ import com.mephi.burhelper.ui.theme.AppTheme
 @Composable
 fun HomeScreen(
     uiState: HomeUiState,
+    isDarkTheme: Boolean,
     onSearchQueryChange: (String) -> Unit,
     onToggleTheme: () -> Unit,
     onCreateDocument: () -> Unit,
@@ -74,7 +76,7 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
         ) {
             HomeTopBar(
-                isDarkTheme = uiState.isDarkTheme,
+                isDarkTheme = isDarkTheme,
                 onToggleTheme = onToggleTheme
             )
 
@@ -118,7 +120,7 @@ private fun HomeTopBar(
             text = stringResource(R.string.emblem_placeholder)
         )
 
-        Button(
+        FilledTonalIconButton(
             modifier = Modifier.align(Alignment.CenterEnd),
             shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
             onClick = onToggleTheme
@@ -281,8 +283,7 @@ private fun HomeScreenContentPreview() {
         HomeScreen(
             uiState = HomeUiState.Content(
                 documents = listOf("Документ.docx", "Отчет.pdf", "Таблица.xlsx"),
-                searchQuery = "",
-                isDarkTheme = true
+                searchQuery = ""
             ),
             onSearchQueryChange = {},
             onToggleTheme = {},
@@ -291,7 +292,8 @@ private fun HomeScreenContentPreview() {
             onShareDocument = {},
             onImportDocument = {},
             onDocumentClick = {},
-            onRetry = {}
+            onRetry = {},
+            isDarkTheme = true
         )
     }
 }
@@ -301,7 +303,7 @@ private fun HomeScreenContentPreview() {
 private fun HomeScreenLoadingPreview() {
     AppTheme(darkTheme = true) {
         HomeScreen(
-            uiState = HomeUiState.Loading(isDarkTheme = true),
+            uiState = HomeUiState.Loading,
             onSearchQueryChange = {},
             onToggleTheme = {},
             onCreateDocument = {},
@@ -309,7 +311,8 @@ private fun HomeScreenLoadingPreview() {
             onShareDocument = {},
             onImportDocument = {},
             onDocumentClick = {},
-            onRetry = {}
+            onRetry = {},
+            isDarkTheme = true
         )
     }
 }
@@ -319,7 +322,7 @@ private fun HomeScreenLoadingPreview() {
 private fun HomeScreenEmptyPreview() {
     AppTheme(darkTheme = true) {
         HomeScreen(
-            uiState = HomeUiState.Empty(isDarkTheme = true),
+            uiState = HomeUiState.Empty,
             onSearchQueryChange = {},
             onToggleTheme = {},
             onCreateDocument = {},
@@ -327,7 +330,8 @@ private fun HomeScreenEmptyPreview() {
             onShareDocument = {},
             onImportDocument = {},
             onDocumentClick = {},
-            onRetry = {}
+            onRetry = {},
+            isDarkTheme = true
         )
     }
 }
@@ -338,8 +342,7 @@ private fun HomeScreenErrorPreview() {
     AppTheme(darkTheme = true) {
         HomeScreen(
             uiState = HomeUiState.Error(
-                message = "Не удалось загрузить список документов",
-                isDarkTheme = true
+                message = "Не удалось загрузить список документов"
             ),
             onSearchQueryChange = {},
             onToggleTheme = {},
@@ -348,7 +351,8 @@ private fun HomeScreenErrorPreview() {
             onShareDocument = {},
             onImportDocument = {},
             onDocumentClick = {},
-            onRetry = {}
+            onRetry = {},
+            isDarkTheme = true
         )
     }
 }

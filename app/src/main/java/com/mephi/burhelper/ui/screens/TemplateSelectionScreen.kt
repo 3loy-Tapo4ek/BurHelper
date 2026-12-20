@@ -7,11 +7,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +52,10 @@ fun TemplateSelectionScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onBack) {
+                FilledTonalIconButton(
+                    onClick = onBack,
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+                ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                         contentDescription = stringResource(R.string.back)
@@ -64,7 +69,10 @@ fun TemplateSelectionScreen(
                     Text(text = stringResource(R.string.emblem_placeholder))
                 }
 
-                IconButton(onClick = onToggleTheme) {
+                FilledTonalIconButton(
+                    onClick = onToggleTheme,
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
+                ) {
                     Icon(
                         imageVector = if (isDarkTheme) {
                             Icons.Outlined.LightMode

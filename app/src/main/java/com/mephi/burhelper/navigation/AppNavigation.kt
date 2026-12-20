@@ -7,9 +7,11 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.mephi.burhelper.ui.screens.DriverSelectionScreen
 import com.mephi.burhelper.ui.screens.HomeScreen
 import com.mephi.burhelper.ui.screens.HomeViewModel
 import com.mephi.burhelper.ui.screens.TemplateSelectionScreen
+import com.mephi.burhelper.ui.screens.WizardViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -18,13 +20,21 @@ private data object Home : NavKey
 @Serializable
 private data object TemplateSelection : NavKey
 
+@Serializable
+private data object DriverSelection : NavKey
+
 @Composable
 fun AppNavigation(
-    viewModel: HomeViewModel,
+    isDarkTheme: Boolean,
+    onToggleTheme: () -> Unit,
+    homeViewModel: HomeViewModel,
+    wizardViewModel: WizardViewModel,
     onShareDocument: (String) -> Unit
 ) {
     val backStack = rememberNavBackStack(Home)
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val home_uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
+    val wizard_uiState by wizardViewModel.uiState.collectAsStateWithLifecycle()
 
     val navigateBack: () -> Unit = {
         if (backStack.size > 1) {
@@ -38,31 +48,49 @@ fun AppNavigation(
         entryProvider = entryProvider {
             entry<Home> {
                 HomeScreen(
-                    uiState = uiState,
-                    onSearchQueryChange = viewModel::onSearchQueryChange,
-                    onToggleTheme = viewModel::onToggleTheme,
+                    uiState = home_uiState,
+                    onSearchQueryChange = homeViewModel::onSearchQueryChange,
+                    onToggleTheme = onToggleTheme,
                     onCreateDocument = {
                         backStack.add(TemplateSelection)
                     },
                     onShareDocument = { title ->
-                        val link = viewModel.createShareLink(title)
+                        val link = homeViewModel.createShareLink(title)
                         onShareDocument(link)
                     },
-                    onDeleteDocument = viewModel::onDeleteDocument,
+                    onDeleteDocument = homeViewModel::onDeleteDocument,
                     onImportDocument = {},
                     onDocumentClick = {},
-                    onRetry = viewModel::loadDocuments
+                    onRetry = homeViewModel::loadDocuments,
+                    isDarkTheme = isDarkTheme,
                 )
             }
             entry<TemplateSelection> {
                 TemplateSelectionScreen(
-                    isDarkTheme = uiState.isDarkTheme,
-                    onToggleTheme = viewModel::onToggleTheme,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = onToggleTheme,
                     onBack = navigateBack,
-                    onTemplateSelected = { templateName ->
-                        viewModel.onCreateDocumentFromTemplate(templateName)
-                        navigateBack()
+                    onTemplateSelected = {
+                        backStack.add(DriverSelection)
+                        wizardViewModel.startWizard()
                     }
+                )
+            }
+
+            entry<DriverSelection> {
+                DriverSelectionScreen(
+                    uiState = wizard_uiState,
+                    onNextStep = {},
+                    onDriverSelect = wizardViewModel::onDriverSelect,
+                    onSeniorSelect = wizardViewModel::onSeniorSelect,
+                    onDriverAddClick = wizardViewModel::onDriverAddClick,
+                    onSeniorAddClick = wizardViewModel::onSeniorAddClick,
+                    onDismissAddDialog = wizardViewModel::onDismissAddDialog,
+                    onNameChange = wizardViewModel::onNameChange,
+                    onConfirmAddEmployee = wizardViewModel::onConfirmAddEmployee,
+                    onToggleTheme = onToggleTheme,
+                    onBack = { navigateBack() },
+                    isDarkTheme = isDarkTheme
                 )
             }
         }

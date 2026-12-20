@@ -17,23 +17,10 @@ class HomeViewModel : ViewModel() {
     private val _uiState = MutableStateFlow<HomeUiState>(
         HomeUiState.Content(
             documents = listOf("Стандартный_Документ.docx"),
-            searchQuery = "",
-            isDarkTheme = true
+            searchQuery = ""
         )
     )
     val uiState = _uiState.asStateFlow()
-
-    fun onToggleTheme() {
-        _uiState.update { currentState ->
-            val newTheme = !currentState.isDarkTheme
-            when (currentState) {
-                is HomeUiState.Loading -> HomeUiState.Loading(newTheme)
-                is HomeUiState.Content -> currentState.copy(isDarkTheme = newTheme)
-                is HomeUiState.Empty -> HomeUiState.Empty(newTheme)
-                is HomeUiState.Error -> currentState.copy(isDarkTheme = newTheme)
-            }
-        }
-    }
 
     fun onSearchQueryChange(query: String) {
         _uiState.update { currentState ->
@@ -45,7 +32,6 @@ class HomeViewModel : ViewModel() {
 
     fun onCreateDocument() {
         _uiState.update { currentState ->
-            val isDark = currentState.isDarkTheme
 
             val currentDocs = if (currentState is HomeUiState.Content) currentState.documents else emptyList()
 
@@ -53,7 +39,6 @@ class HomeViewModel : ViewModel() {
             HomeUiState.Content(
                 documents = listOf(newTitle) + currentDocs,
                 searchQuery = if (currentState is HomeUiState.Content) currentState.searchQuery else "",
-                isDarkTheme = isDark
             )
         }
     }
@@ -65,7 +50,7 @@ class HomeViewModel : ViewModel() {
             if (currentState is HomeUiState.Content) {
                 val newDocs = currentState.documents.filterNot { it == title }
                 if (newDocs.isEmpty()) {
-                    HomeUiState.Empty(currentState.isDarkTheme)
+                    HomeUiState.Empty
                 } else {
                     currentState.copy(documents = newDocs)
                 }
@@ -75,7 +60,6 @@ class HomeViewModel : ViewModel() {
 
     fun onCreateDocumentFromTemplate(templateName: String) {
         _uiState.update { currentState ->
-            val isDark = currentState.isDarkTheme
             val currentDocs = if (currentState is HomeUiState.Content) currentState.documents else emptyList()
 
             val number = currentDocs.size + 1
@@ -84,7 +68,6 @@ class HomeViewModel : ViewModel() {
             HomeUiState.Content(
                 documents = listOf(title) + currentDocs,
                 searchQuery = if (currentState is HomeUiState.Content) currentState.searchQuery else "",
-                isDarkTheme = isDark
             )
         }
     }
@@ -94,14 +77,12 @@ class HomeViewModel : ViewModel() {
         if (title.isBlank()) return
 
         _uiState.update { currentState ->
-            val isDark = currentState.isDarkTheme
             val currentDocs = if (currentState is HomeUiState.Content) currentState.documents else emptyList()
 
             if (title in currentDocs) currentState
             else HomeUiState.Content(
                 documents = listOf(title) + currentDocs,
                 searchQuery = if (currentState is HomeUiState.Content) currentState.searchQuery else "",
-                isDarkTheme = isDark
             )
         }
     }
@@ -112,7 +93,6 @@ class HomeViewModel : ViewModel() {
         _uiState.value = HomeUiState.Content(
             documents = listOf("Стандартный_Документ.docx"),
             searchQuery = "",
-            isDarkTheme = _uiState.value.isDarkTheme
         )
     }
 
