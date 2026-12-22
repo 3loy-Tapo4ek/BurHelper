@@ -1,6 +1,8 @@
 package com.mephi.burhelper.ui.screens
 
 import androidx.lifecycle.ViewModel
+import com.mephi.burhelper.model.TripPoint
+import com.mephi.burhelper.model.Waybill
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -263,4 +265,7 @@ class WizardViewModel : ViewModel()
             }
         }
     }
+
+    fun createWaybill() = (_uiState.value as? WizardUiState.Content)?.toWaybill()
+
 }

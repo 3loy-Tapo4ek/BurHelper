@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.mephi.burhelper.R
+import com.mephi.burhelper.model.Waybill
 import com.mephi.burhelper.ui.components.DocumentCard
 import com.mephi.burhelper.ui.components.ExpandableFab
 import com.mephi.burhelper.ui.theme.AppTheme
@@ -135,7 +136,7 @@ private fun HomeTopBar(
 
 @Composable
 private fun HomeDocumentsContent(
-    documents: List<String>,
+    documents: List<Waybill>,
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
     onDeleteDocument: (String) -> Unit,
@@ -182,12 +183,12 @@ private fun HomeDocumentsContent(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large))
         ) {
-            items(documents) { title ->
+            items(documents) { it ->
                 DocumentCard(
-                    title = title,
+                    title = it.id,
                     date = datePlaceholder,
-                    onShareClick = { onShareDocument(title) },
-                    onDeleteClick = { onDeleteDocument(title) }
+                    onShareClick = { onShareDocument(it.id) },
+                    onDeleteClick = { onDeleteDocument(it.id) }
                 )
             }
         }
@@ -282,7 +283,7 @@ private fun HomeScreenContentPreview() {
     AppTheme(darkTheme = true) {
         HomeScreen(
             uiState = HomeUiState.Content(
-                documents = listOf("Документ.docx", "Отчет.pdf", "Таблица.xlsx"),
+                documents = emptyList(),
                 searchQuery = ""
             ),
             onSearchQueryChange = {},

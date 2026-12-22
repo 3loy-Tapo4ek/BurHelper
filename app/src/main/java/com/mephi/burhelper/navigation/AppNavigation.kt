@@ -1,5 +1,6 @@
 package com.mephi.burhelper.navigation
 
+import android.util.Log
 import com.mephi.burhelper.ui.screens.StaffSelectionScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -8,6 +9,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.mephi.burhelper.model.Waybill
 import com.mephi.burhelper.ui.screens.CarSelectionScreen
 import com.mephi.burhelper.ui.screens.DriverSelectionScreen
 import com.mephi.burhelper.ui.screens.HomeScreen
@@ -162,7 +164,12 @@ fun AppNavigation(
                     isDarkTheme = isDarkTheme,
                     onToggleTheme = onToggleTheme,
                     onBack = { navigateBack() },
-                    onNextStep = { },
+                    onNextStep = {
+                        val waybill = wizardViewModel.createWaybill()
+                        Log.d("WaybillTest", waybill.toString())
+                        homeViewModel.addDocument(waybill)
+                        while (backStack.size > 1) {backStack.removeLastOrNull()}
+                    },
                     onOdometerChange = wizardViewModel::onOdometerChange,
                     onTimeChange = wizardViewModel::onTimeChange
                 )

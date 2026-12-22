@@ -1,5 +1,8 @@
 package com.mephi.burhelper.ui.screens
 
+import com.mephi.burhelper.model.TripPoint
+import com.mephi.burhelper.model.Waybill
+
 sealed interface WizardUiState
 {
     enum class Role {
@@ -55,9 +58,15 @@ sealed interface WizardUiState
         val selectedHours: Int? = null,
         val selectedMinutes: Int? = null
     ) {
-        fun isValid() = odometer?.toIntOrNull() != null &&
-                selectedHours != null &&
-                selectedMinutes != null
+        fun toTripPoint() : TripPoint? {
+            return TripPoint(
+                odometer?.toIntOrNull() ?: return null,
+                selectedHours ?: return null,
+                selectedMinutes ?: return null
+            )
+        }
+
+        fun isValid() = toTripPoint() != null
     }
 
     data class InState(
@@ -65,9 +74,14 @@ sealed interface WizardUiState
         val selectedHours: Int? = null,
         val selectedMinutes: Int? = null
     ) {
-        fun isValid() = odometer?.toIntOrNull() != null &&
-                selectedHours != null &&
-                selectedMinutes != null
+        fun toTripPoint() : TripPoint? {
+            return TripPoint(
+                odometer?.toIntOrNull() ?: return null,
+                selectedHours ?: return null,
+                selectedMinutes ?: return null
+            )
+        }
+        fun isValid() = toTripPoint() != null
     }
 
     data class Content(
@@ -89,6 +103,21 @@ sealed interface WizardUiState
             WizardStep.CAR_SELECTION -> carSelection.isValid()
             WizardStep.OUT_SELECTION -> outSelection.isValid()
             WizardStep.IN_SELECTION -> inSelection.isValid()
+        }
+
+        fun toWaybill() : Waybill? {
+            return Waybill(
+                driver = driverSelection.selectedDriver ?: return null,
+                senior = driverSelection.selectedSenior ?: return null,
+                medicine = staffSelection.selectedMedicine ?: return null,
+                tech = staffSelection.selectedTech ?: return null,
+                security = staffSelection.selectedSecurity ?: return null,
+                responsible = staffSelection.selectedResponsible ?: return null,
+                car = carSelection.selectedCar ?: return null,
+                regSign = carSelection.selectedRegSign ?: return null,
+                departure = outSelection.toTripPoint() ?: return null,
+                arrival = inSelection.toTripPoint() ?: return null
+            )
         }
     }
 }
