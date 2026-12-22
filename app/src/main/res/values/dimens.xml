@@ -1,0 +1,16 @@
+<resources>
+    <!-- Spacing -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="spacing_large">16dp</dimen>
+
+    <!-- Padding -->
+    <dimen name="padding_medium">16dp</dimen>
+    <dimen name="button_content_padding_horizontal">4dp</dimen>
+    <dimen name="button_content_padding_vertical">8dp</dimen>
+
+    <dimen name="corner_radius_medium">12dp</dimen>
+
+    <dimen name="document_icon_size">40dp</dimen>
+</resources>

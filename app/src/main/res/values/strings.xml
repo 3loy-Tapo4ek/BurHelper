@@ -1,3 +1,70 @@
 <resources>
     <string name="app_name">BurHelper</string>
+    <string name="back">Назад</string>
+    <string name="toggle_theme">Переключить тему</string>
+    <string name="template_selection">Выбор шаблона</string>
+    <string name="emblem_placeholder">ГЕРБ</string>
+
+    <!--HomeScreen-->
+    <string name="home_search_placeholder">Поиск документа</string>
+    <string name="home_documents_title">Список документов</string>
+    <string name="document_date_placeholder">DD.MM.YYYY</string>
+
+    <string name="cd_filters">Фильтры</string>
+    <string name="cd_search">Поиск</string>
+
+    <!-- TemplateScreen-->
+    <string name="create_document">Создать документ</string>
+    <string name="standard_templates">Стандартные шаблоны</string>
+    <string name="waybill">Путевой лист</string>
+
+    <!-- TravelSheetScreens -->
+    <string name="next_step">Продолжить</string>
+    <string name="pick_driver">Укажите водителей</string>
+    <string name="pick_staff">Укажите персонал</string>
+    <string name="pick_car">Выберите автомобиль</string>
+    <string name="pick_out">Убытие</string>
+    <string name="pick_in">Прибытие</string>
+            <!-- Roles-->
+        <!--DriverSelectionScreen -->
+    <string name="driver">Водитель</string>
+    <string name="senior">Старший машины</string>
+        <!--StaffSelectionScreen -->
+    <string name="medicine">Медицинский работник</string>
+    <string name="tech">Старший техник</string>
+    <string name="security">Техник по безопасности</string>
+    <string name="responsible">Ответственный</string>
+        <!--CarSelectionScreen -->
+    <string name="car">Марка автомобиля</string>
+    <string name="car_placeholder">Выберите марку</string>
+    <string name="reg_sign">Регистрационный знак</string>
+    <string name="reg_sign_placeholder">Выберите регистрационный знак</string>
+        <!-- Out/InSelectionScreen-->
+    <string name="odometer">Одометр</string>
+    <string name="odometer_placeholder">Введите число (км)</string>
+
+    <string name="employee_placeholder">Выберите сотрудника</string>
+    <string name="enter_employee">Введите имя сотрудника</string>
+    <string name="enter_car">Введите марку автомобиля</string>
+    <string name="cancel">Закрыть</string>
+    <string name="dropdown_empty">Список пока пуст</string>
+    <string name="add">Добавить</string>
+
+    <!--DocumentCard-->
+    <string name="share_document">Поделиться документом</string>
+    <string name="delete_document">Удалить документ</string>
+    <string name="document_created_date">Дата создания: %1$s</string>
+    <string name="action_share">Поделиться</string>
+    <string name="action_delete">Удалить</string>
+
+    <!--FAB-->
+    <string name="fab_create_document">Создать документ</string>
+    <string name="fab_import_template">Импортировать шаблон</string>
+    <string name="fab_add_description">Добавить</string>
+
+    <!-- UiState stuff -->
+    <string name="home_empty_title">Документов пока нет</string>
+    <string name="home_empty_subtitle">Нажмите +, чтобы создать или импортировать документ</string>
+    <string name="home_error_title">Что-то пошло не так</string>
+    <string name="action_retry">Повторить</string>
 </resources>
