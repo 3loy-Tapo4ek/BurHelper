@@ -22,12 +22,13 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.mephi.burhelper.R
+import com.mephi.burhelper.ui.screens.WizardUiState
 
 @Composable
 fun WizardTopBar(
     modifier: Modifier = Modifier,
-    currentStep: Float,
-    totalSteps: Float,
+    currentStep: Int,
+    totalSteps: Int,
     isDarkTheme: Boolean,
     onBack: () -> Unit,
     onToggleTheme: () -> Unit
@@ -51,8 +52,7 @@ fun WizardTopBar(
         }
 
         val animatedProgress by animateFloatAsState(
-            targetValue = currentStep / totalSteps,
-            label = "wizard_progress"
+            targetValue = currentStep.toFloat() / totalSteps.toFloat()
         )
 
         LinearProgressIndicator(
@@ -76,8 +76,8 @@ fun WizardTopBar(
 @Composable
 fun WizardTopBarPreview(){
     WizardTopBar(
-        currentStep = 1f,
-        totalSteps = 5f,
+        currentStep = WizardUiState.WizardStep.DRIVER_SELECTION.ordinal,
+        totalSteps = WizardUiState.WizardStep.entries.size,
         isDarkTheme = true,
         onToggleTheme = {},
         onBack = {}

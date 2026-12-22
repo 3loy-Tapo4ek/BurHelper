@@ -44,7 +44,7 @@ fun Chooser(
             modifier = Modifier
                 .fillMaxWidth()
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-            value = selectedValue.orEmpty(),
+            value = selectedValue ?: placeholder,
             onValueChange = {},
             readOnly = true,
             singleLine = true,

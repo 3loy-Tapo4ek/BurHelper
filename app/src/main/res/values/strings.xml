@@ -21,10 +21,31 @@
     <!-- TravelSheetScreens -->
     <string name="next_step">Продолжить</string>
     <string name="pick_driver">Укажите водителей</string>
+    <string name="pick_staff">Укажите персонал</string>
+    <string name="pick_car">Выберите автомобиль</string>
+    <string name="pick_out">Убытие</string>
+    <string name="pick_in">Прибытие</string>
+            <!-- Roles-->
+        <!--DriverSelectionScreen -->
     <string name="driver">Водитель</string>
     <string name="senior">Старший машины</string>
+        <!--StaffSelectionScreen -->
+    <string name="medicine">Медицинский работник</string>
+    <string name="tech">Старший техник</string>
+    <string name="security">Техник по безопасности</string>
+    <string name="responsible">Ответственный</string>
+        <!--CarSelectionScreen -->
+    <string name="car">Марка автомобиля</string>
+    <string name="car_placeholder">Выберите марку</string>
+    <string name="reg_sign">Регистрационный знак</string>
+    <string name="reg_sign_placeholder">Выберите регистрационный знак</string>
+        <!-- Out/InSelectionScreen-->
+    <string name="odometer">Одометр</string>
+    <string name="odometer_placeholder">Введите число (км)</string>
+
     <string name="employee_placeholder">Выберите сотрудника</string>
     <string name="enter_employee">Введите имя сотрудника</string>
+    <string name="enter_car">Введите марку автомобиля</string>
     <string name="cancel">Закрыть</string>
     <string name="dropdown_empty">Список пока пуст</string>
     <string name="add">Добавить</string>

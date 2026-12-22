@@ -1,5 +1,6 @@
 package com.mephi.burhelper.navigation
 
+import com.mephi.burhelper.ui.screens.StaffSelectionScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -7,9 +8,12 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.mephi.burhelper.ui.screens.CarSelectionScreen
 import com.mephi.burhelper.ui.screens.DriverSelectionScreen
 import com.mephi.burhelper.ui.screens.HomeScreen
 import com.mephi.burhelper.ui.screens.HomeViewModel
+import com.mephi.burhelper.ui.screens.InSelectionScreen
+import com.mephi.burhelper.ui.screens.OutSelectionScreen
 import com.mephi.burhelper.ui.screens.TemplateSelectionScreen
 import com.mephi.burhelper.ui.screens.WizardViewModel
 import kotlinx.serialization.Serializable
@@ -22,6 +26,18 @@ private data object TemplateSelection : NavKey
 
 @Serializable
 private data object DriverSelection : NavKey
+
+@Serializable
+private data object StaffSelection : NavKey
+
+@Serializable
+private data object CarSelection : NavKey
+
+@Serializable
+private data object OutSelection : NavKey
+
+@Serializable
+private data object  InSelection : NavKey
 
 @Composable
 fun AppNavigation(
@@ -80,17 +96,75 @@ fun AppNavigation(
             entry<DriverSelection> {
                 DriverSelectionScreen(
                     uiState = wizard_uiState,
-                    onNextStep = {},
-                    onDriverSelect = wizardViewModel::onDriverSelect,
-                    onSeniorSelect = wizardViewModel::onSeniorSelect,
-                    onDriverAddClick = wizardViewModel::onDriverAddClick,
-                    onSeniorAddClick = wizardViewModel::onSeniorAddClick,
+                    onNextStep = { backStack.add(StaffSelection) },
+                    onRoleSelect = wizardViewModel::onRoleSelect,
+                    onAddClick = wizardViewModel::onAddClick,
                     onDismissAddDialog = wizardViewModel::onDismissAddDialog,
                     onNameChange = wizardViewModel::onNameChange,
-                    onConfirmAddEmployee = wizardViewModel::onConfirmAddEmployee,
+                    onConfirmAdd = wizardViewModel::onConfirmAdd,
                     onToggleTheme = onToggleTheme,
                     onBack = { navigateBack() },
                     isDarkTheme = isDarkTheme
+                )
+            }
+
+            entry<StaffSelection> {
+                StaffSelectionScreen(
+                    uiState = wizard_uiState,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = onToggleTheme,
+                    onBack = { navigateBack() },
+                    onNextStep = { backStack.add(CarSelection)},
+                    onRoleSelect = wizardViewModel::onRoleSelect,
+                    onAddClick = wizardViewModel::onAddClick,
+                    onNameChange = wizardViewModel::onNameChange,
+                    onConfirmAdd = wizardViewModel::onConfirmAdd,
+                    onDismissAddDialog = wizardViewModel::onDismissAddDialog,
+                )
+            }
+
+            entry<CarSelection> {
+                CarSelectionScreen(
+                    uiState = wizard_uiState,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = onToggleTheme,
+                    onBack = { navigateBack() },
+                    onNextStep = {
+                        wizardViewModel.prepareOutStep()
+                        backStack.add(OutSelection)
+                    },
+                    onRoleSelect = wizardViewModel::onRoleSelect,
+                    onAddClick = wizardViewModel::onAddClick,
+                    onNameChange = wizardViewModel::onNameChange,
+                    onConfirmAdd = wizardViewModel::onConfirmAdd,
+                    onDismissAddDialog = wizardViewModel::onDismissAddDialog,
+                )
+            }
+
+            entry<OutSelection> {
+                OutSelectionScreen(
+                    uiState = wizard_uiState,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = onToggleTheme,
+                    onBack = { navigateBack() },
+                    onNextStep = {
+                        wizardViewModel.prepareInStep()
+                        backStack.add(InSelection)
+                    },
+                    onOdometerChange = wizardViewModel::onOdometerChange,
+                    onTimeChange = wizardViewModel::onTimeChange
+                )
+            }
+
+            entry<InSelection> {
+                InSelectionScreen(
+                    uiState = wizard_uiState,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = onToggleTheme,
+                    onBack = { navigateBack() },
+                    onNextStep = { },
+                    onOdometerChange = wizardViewModel::onOdometerChange,
+                    onTimeChange = wizardViewModel::onTimeChange
                 )
             }
         }
